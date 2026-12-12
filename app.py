@@ -1,10 +1,3 @@
-"""Backend do Lumi Guide:
-
-Rodar na pasta do projeto:
-    uvicorn app:app --reload
-Depois abra http://localhost:8000
-"""
-
 import json
 import logging
 import os
@@ -15,7 +8,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
@@ -33,6 +26,15 @@ MAX_HISTORY = 10
 RATE_LIMIT = 5
 
 app = FastAPI(title="Lumi Guide")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://strong-scone-d53a70.netlify.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 _hits: dict[str, deque] = defaultdict(deque)
 
 
@@ -119,11 +121,4 @@ def chat(body: ChatIn, request: Request):
     except Exception:
         log.exception("Falha ao consultar a API da Groq")
         return {"answer": FALLBACK_ANSWER, "followups": []}
-
-
-# Arquivos estáticos do frontend
-app.mount(
-    "/",
-    StaticFiles(directory=Path(__file__).parent / "static", html=True),
-    name="static",
-)
+        
