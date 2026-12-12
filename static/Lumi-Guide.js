@@ -8,7 +8,7 @@
     // Centraliza limites e tempos usados em diferentes partes da aplicação.
     const CONFIG = Object.freeze({
         STORAGE_KEY: 'lumi',
-        CHAT_ENDPOINT: '/api/chat',
+        CHAT_ENDPOINT: 'https://lumi-guide.onrender.com',
         CHAT_TIMEOUT_MS: 30_000,
         MAX_HISTORY_MESSAGES: 20,
         MAX_INPUT_HEIGHT: 180,
