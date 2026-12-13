@@ -29,7 +29,7 @@ app = FastAPI(title="Lumi Guide")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://strong-scone-d53a70.netlify.app"
+        "https://celebrated-parfait-8e3def.netlify.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
